@@ -7,7 +7,7 @@
 //   FAIR DEAL     10-24% off
 //   ROUTINE SALE  under 10% off — the "was" price does the work
 
-import { VERDICTS } from "./data.js";
+import { VERDICTS, deals } from "./data.js";
 
 const escape = (s) =>
   String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -64,14 +64,26 @@ export function controls(state, cats, stores) {
     )
     .join("");
   const storeOpts = ["All", ...stores]
-    .map((s) => `<option ${state.store === s ? "selected" : ""}>${escape(s)}</option>`)
+    .map(
+      (s) =>
+        `<option ${state.store === s ? "selected" : ""}>${escape(s)}${s === "All" ? "" : ` (${deals.filter((d) => d.store === s).length})`}</option>`,
+    )
     .join("");
+  const storeHint = stores
+    .map((s) => `${escape(s)} (${deals.filter((d) => d.store === s).length})`)
+    .join(" · ");
+  const discCounts = {
+    50: deals.filter((d) => pctOff(d) >= 50).length,
+    40: deals.filter((d) => pctOff(d) >= 40).length,
+    "new-low": deals.filter((d) => d.verdict === "new-low").length,
+    routine: deals.filter((d) => d.verdict === "routine").length,
+  };
   const discOpts = [
     ["all", "Any discount"],
-    ["50", "50% off or more"],
-    ["40", "40% off or more"],
-    ["new-low", "New lows only"],
-    ["routine", "Traps only (routine sales)"],
+    ["50", `50% off or more (${discCounts[50]})`],
+    ["40", `40% off or more (${discCounts[40]})`],
+    ["new-low", `New lows only (${discCounts["new-low"]})`],
+    ["routine", `Traps only (${discCounts.routine})`],
   ]
     .map(([v, l]) => `<option value="${v}" ${state.discount === v ? "selected" : ""}>${l}</option>`)
     .join("");
@@ -91,6 +103,7 @@ export function controls(state, cats, stores) {
     <label>Discount <select id="discount">${discOpts}</select></label>
     <label>Sort <select id="sort">${sortOpts}</select></label>
   </div>
+  <p class="filter-hint">${storeHint} — ${discCounts[50]} deals at 50%+ off · ${discCounts["new-low"]} new lows · ${discCounts.routine} routine-sale traps</p>
 </section>`;
 }
 

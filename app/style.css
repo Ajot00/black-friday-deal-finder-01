@@ -28,8 +28,8 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 20px 40px; }
   background: #17130c;
   color: #faf6ef;
   border-radius: 0 0 18px 18px;
-  padding: 18px 24px 16px;
-  margin: 0 -20px 14px;
+  padding: 18px 24px 12px;
+  margin: 0 -20px 8px;
 }
 .kicker { color: #f5b942; font-size: 13px; font-weight: 700; letter-spacing: .12em; margin: 0 0 4px; }
 .hero h1 { font-size: 34px; line-height: 1.05; margin: 0 0 6px; letter-spacing: -0.01em; }
@@ -40,7 +40,7 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 20px 40px; }
 .hero-big { margin: 0; font-size: 15px; color: #ddd3bf; }
 .hero-big strong { color: #faf6ef; }
 
-.controls { background: #fff; border: 1px solid #e5dcc8; border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+.controls { background: #fff; border: 1px solid #e5dcc8; border-radius: 12px; padding: 10px 14px; margin-bottom: 10px; }
 .search { display: block; font-weight: 700; font-size: 15px; }
 .search input {
   display: block; width: 100%; margin-top: 5px; padding: 9px 12px;
@@ -55,11 +55,12 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 20px 40px; }
 .selects { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 10px; }
 .selects label { font-size: 14px; font-weight: 700; }
 .selects select { font: inherit; font-size: 14px; margin-left: 6px; padding: 6px 8px; border-radius: 6px; border: 1px solid #c9bfa5; background: #fff; }
+.filter-hint { font-size: 13px; color: #5c5344; margin: 6px 0 0; }
 
-.count { font-size: 14px; color: #5c5344; margin: 4px 0 10px; }
+.count { font-size: 14px; color: #5c5344; margin: 4px 0 6px; }
 .empty { font-size: 18px; padding: 32px 0; }
 
-.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .card {
   background: #fff; border: 1px solid #e5dcc8; border-radius: 12px; padding: 12px 14px;
   display: flex; flex-direction: column;
